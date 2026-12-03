@@ -5,7 +5,8 @@ description: Build, test, privacy-check, deploy and verify a family-archive webs
 
 ## Steps
 
-1. **Build** with the project's one entry point (from memory or the README). Gerechter: `python site/build.py`, then deploy only from `site/cloudflare/`. Christensen: `npm run build` in `site/` and commit `viewer/`, because Pages serves the committed build.
+1. **Merge the branch the live site is deployed from** (usually `main`) into the one you are deploying, right before this build, even if you merged it earlier in the session: another session may have deployed since, and a deploy without its commits takes them off the live site.
+   **Build** with the project's one entry point (from memory or the README). Gerechter: `python site/build.py`, then deploy only from `site/cloudflare/`. Christensen: `npm run build` in `site/` and commit `viewer/`, because Pages serves the committed build.
 2. **Run every test suite** the project has (for example `site/tests/`, `*.test.mjs`) and any structural verifier (ids resolve, links symmetric, every proven claim sourced, every cited file exists).
 3. **Privacy-scan the rendered output**, not only the source:
    - no living person beyond the exceptions written in memory;
@@ -23,4 +24,4 @@ description: Build, test, privacy-check, deploy and verify a family-archive webs
 7. **Verify the served site**, not the status code: the new asset hash in the HTML, image URLs returning image content types, changed pages showing the change. Screenshot the changed pages at desktop and phone width in a clean browser profile, and look before diagnosing anything visual.
 8. **Log** the deploy with URL and test counts.
 
-Done when: tests pass, the privacy scan is clean, every changed sentence reads as written for a visitor and every claim on the fixed pages is checked against the files, every new outside item is credited or held back, the served pages show the change, and the deploy is logged.
+Done when: the build holds every commit already live, tests pass, the privacy scan is clean, every changed sentence reads as written for a visitor and every claim on the fixed pages is checked against the files, every new outside item is credited or held back, the served pages show the change, and the deploy is logged.
